@@ -2526,48 +2526,65 @@ $(".chrome-alert").show();
 </script>
 
 
+<script>
+(function(){
 
-</body>
-  <script>
-  // ===== Configuration =====
-  const phrases = [
-    "Hello, world!",
-    "Welcome to randomness!",
-    "Surprise text here!",
-    "Your day is awesome!",
-    "Keep exploring!"
-  ];
+// -------- RANDOM HELPER ----------
+function rand(arr){
+  return arr[Math.floor(Math.random()*arr.length)];
+}
 
-  const fonts = ["Arial", "Verdana", "Georgia", "Courier New", "Tahoma", "Impact"];
-  const colors = ["#e74c3c", "#3498db", "#2ecc71", "#f1c40f", "#9b59b6", "#1abc9c"];
+// -------- STYLE RANDOMIZATION ----------
+const fonts = ["Arial","Verdana","Georgia","Tahoma","Trebuchet MS"];
+const colors = ["#1abc9c","#3498db","#9b59b6","#e74c3c","#f39c12"];
+const bgColors = ["#f4f4f4","#fafafa","#fdf6e3","#f0f9ff","#fff"];
 
-  // ===== Helper function =====
-  function randomItem(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
+// random page styles
+document.body.style.backgroundColor = rand(bgColors);
+document.body.style.fontFamily = rand(fonts);
+
+// randomize headings
+document.querySelectorAll("h1,h2,h3").forEach(el=>{
+  el.style.color = rand(colors);
+  el.style.letterSpacing = Math.floor(Math.random()*3) + "px";
+});
+
+// randomize buttons
+document.querySelectorAll("button,a.btn").forEach(el=>{
+  el.style.backgroundColor = rand(colors);
+  el.style.borderRadius = (Math.random()*15)+"px";
+});
+
+// -------- TEXT VARIATION ----------
+const textVariations = {
+  "welcome":[
+    "Welcome to our website",
+    "Glad you are here",
+    "Thanks for visiting our page"
+  ],
+  "cta":[
+    "Get Started Today",
+    "Try It Now",
+    "Start Your Journey"
+  ],
+  "headline":[
+    "Discover Something Amazing",
+    "Find What You Need Fast",
+    "Solutions Made Simple"
+  ]
+};
+
+// replace elements with matching data attribute
+document.querySelectorAll("[data-random]").forEach(el=>{
+  const key = el.getAttribute("data-random");
+  if(textVariations[key]){
+    el.textContent = rand(textVariations[key]);
   }
+});
 
-  // ===== Main randomizer =====
-  function randomizePage() {
-    // Example: randomize all elements with class 'random-text'
-    const elements = document.querySelectorAll('.random-text');
-
-    elements.forEach(el => {
-      // Random text
-      el.textContent = randomItem(phrases);
-
-      // Random styles
-      el.style.color = randomItem(colors);
-      el.style.fontFamily = randomItem(fonts);
-      el.style.fontSize = `${Math.floor(Math.random() * 30 + 20)}px`; // 20-50px
-    });
-
-    // Optional: randomize page background
-    document.body.style.backgroundColor = randomItem(colors);
-  }
-
-  // Run on page load
-  window.addEventListener('DOMContentLoaded', randomizePage);
+})();
 </script>
+</body>
 
 </html>
 
