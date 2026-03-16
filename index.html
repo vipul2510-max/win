@@ -2528,6 +2528,46 @@ $(".chrome-alert").show();
 
 
 </body>
+  <script>
+  // ===== Configuration =====
+  const phrases = [
+    "Hello, world!",
+    "Welcome to randomness!",
+    "Surprise text here!",
+    "Your day is awesome!",
+    "Keep exploring!"
+  ];
+
+  const fonts = ["Arial", "Verdana", "Georgia", "Courier New", "Tahoma", "Impact"];
+  const colors = ["#e74c3c", "#3498db", "#2ecc71", "#f1c40f", "#9b59b6", "#1abc9c"];
+
+  // ===== Helper function =====
+  function randomItem(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  // ===== Main randomizer =====
+  function randomizePage() {
+    // Example: randomize all elements with class 'random-text'
+    const elements = document.querySelectorAll('.random-text');
+
+    elements.forEach(el => {
+      // Random text
+      el.textContent = randomItem(phrases);
+
+      // Random styles
+      el.style.color = randomItem(colors);
+      el.style.fontFamily = randomItem(fonts);
+      el.style.fontSize = `${Math.floor(Math.random() * 30 + 20)}px`; // 20-50px
+    });
+
+    // Optional: randomize page background
+    document.body.style.backgroundColor = randomItem(colors);
+  }
+
+  // Run on page load
+  window.addEventListener('DOMContentLoaded', randomizePage);
+</script>
 
 </html>
 
